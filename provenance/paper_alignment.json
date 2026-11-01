@@ -1,0 +1,14 @@
+{
+  "paper_title": "Flatness-Based Predictive Control of Robotic Manipulators under Partial Actuator Degradation",
+  "alignment_date": "2026-11-01",
+  "manuscript_tex_sha256": "9caee540f0399c6f46cb7a5d494c9f349fa87f03c93f2a06776bbce98261ba05",
+  "manuscript_pdf_sha256": "d45871118099d8fa69d664dedf8995253f3910425f69f5561dab8cb2e625c479",
+  "main_tables": 3,
+  "main_figures": 2,
+  "supplementary_window_figure": true,
+  "campaign_simulation_runs": 232,
+  "frozen_source_dependency_files": 64,
+  "simulation_implementation_changed": false,
+  "manuscript_distributed": false,
+  "new_data_origin": "Derived from locally generated campaign; no recorded run download or distributed traces"
+}

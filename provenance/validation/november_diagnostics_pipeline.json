@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "date": "2026-11-01",
+  "input_origin": "232-run campaign previously generated from a fresh GitHub clone; no downloaded result data",
+  "new_closed_loop_campaign_executed": false,
+  "frozen_dependencies_unchanged": 64,
+  "base_analysis_metric_checks": 5336,
+  "new_diagnostics": {
+    "identity_samples": 2784,
+    "map_replay_points": 156,
+    "prediction_stages": 2340,
+    "qp_reconstructions": 48,
+    "realized_plans": 244,
+    "random_fault_runs": 120,
+    "timer_runs": 232
+  },
+  "aggregate_reference_comparison": [
+    {
+      "reference": "success_pair_sensitivity.csv",
+      "rows": 64,
+      "match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "reference": "independent_qp_feasibility.csv",
+      "rows": 48,
+      "match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "reference": "initial_mpc_and_fallback_metrics.csv",
+      "rows": 6,
+      "match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "reference": "sampled_static_authority.csv",
+      "rows": 12,
+      "match": true,
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "reference": "local_map_stage_summary.csv",
+      "rows": 15,
+      "match": true
+    }
+  ],
+  "exported_table_rows": {
+    "table_1_configuration.csv": 27,
+    "table_2_comparison.csv": 14,
+    "table_3_sensitivity.csv": 32
+  },
+  "main_figure_render_comparisons": 2,
+  "supplementary_figure_render_comparisons": 1,
+  "numerical_tolerances": {
+    "rtol": 2e-09,
+    "atol": 1e-09
+  },
+  "limitations": "Numerical validation on original Windows/MATLAB environment; no cross-platform rebuild or formal guarantees"
+}

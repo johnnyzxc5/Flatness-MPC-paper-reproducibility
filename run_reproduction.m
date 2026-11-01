@@ -1,7 +1,7 @@
-function run_reproduction(action)
-%RUN_REPRODUCTION Isolated build, validation, smoke or final 232-run campaign.
+function run_reproduction(action,campaignFolder)
+%RUN_REPRODUCTION Isolated build, validation, campaign and prediction diagnostics.
 if nargin<1, action='validate'; end
-assert(ismember(action,{'build','identity','validate','smoke','campaign'}),'Unknown action');
+assert(ismember(action,{'build','identity','validate','smoke','campaign','diagnostics'}),'Unknown action');
 root=fileparts(mfilename('fullpath')); source=fullfile(root,'simulation','frozen');
 workspace=fullfile(root,'.runtime','simulation_workspace');
 if ~isfolder(workspace), mkdir(workspace); end
@@ -36,6 +36,21 @@ if strcmp(action,'build'), build_benchmark; return; end
 assert(exist('ftmpc_dynamics_mex','file')==3 && exist('ftmpc_integrate_mex','file')==3, ...
     'Build the kernels on this platform first: run_reproduction(''build'')');
 if strcmp(action,'campaign'), run_evidence; return; end
+if strcmp(action,'diagnostics')
+    if nargin<2
+        latest=fullfile(workspace,'benchmark_evidence','results','latest_campaign.json');
+        assert(isfile(latest),'Generate the campaign first: run_reproduction(''campaign'')');
+        campaign=jsondecode(fileread(latest)); campaignFolder=campaign.folder;
+    end
+    assert(isfile(fullfile(campaignFolder,'finished.json')),'Finish the campaign first.');
+    destination=fullfile(root,'results','diagnostics');
+    if ~isfolder(destination), mkdir(destination); end
+    addpath(fullfile(root,'analysis','matlab'));
+    replay_initial_qps(campaignFolder,destination,workspace);
+    check_prediction_models(campaignFolder,destination,workspace);
+    fprintf('PASS: prediction diagnostics. Run python reproduce.py diagnostics next.\n');
+    return;
+end
 if strcmp(action,'identity')
     actual=ftv3.manifest(workspace);
     for sub={'benchmark_v5','benchmark_v6','benchmark_evidence'}

@@ -1,4 +1,19 @@
-# Validation on 28 October 2026
+# Validation
+
+## Update on 1 November 2026
+
+The final-paper exports and portable diagnostic workflow were executed against the 232-run campaign previously generated from a fresh GitHub clone. No recorded results were downloaded and no additional closed-loop campaign was needed. All 64 frozen simulation dependencies retained their original hashes.
+
+- Base Python analysis repeated all 5,336 metric checks successfully.
+- The exporter produced three tables: configuration, comparison including reference-motion/hold TV, and all 32 parameter-sensitivity runs with constraint status.
+- MATLAB reconstructed 48 initial-offset QPs, checked model identities at 2,784 states, and replayed 156 selected Flatness control instants over 2,340 prediction stages.
+- Python completed independent QP feasibility, success-conditioned bootstrap statistics, MPC/fallback intervals, model summaries, 244 realized-polynomial checks, 120 random-fault schedule checks and 232 timer checks.
+- The five small diagnostic reference tables matched regenerated outputs (rtol 2e-9, atol 1e-9). The first four matched with zero maximum absolute difference; all compared stage-summary values also matched within tolerance.
+- Both main figures and the optional TV-window supplement rendered identically to their references at 150 dpi RGB. The supplement's numerical values are now in paper Table II.
+
+The receipt is `provenance/validation/november_diagnostics_pipeline.json`. Numerical identities, sampled/selected prediction checks and feasible QP solves do not establish closed-loop stability, recursive feasibility or global constraint guarantees. The frozen controllers were not replaced with an experimental variant. Platform and environment limits below still apply.
+
+## Original full regeneration on 28 October 2026
 
 This repository distributes code and configuration, not recorded run traces. The full generation workflow was tested from a fresh GitHub clone of source commit `a18325707c08a4a65ccd338cebb2906193c1f1ac` on the environment below.
 

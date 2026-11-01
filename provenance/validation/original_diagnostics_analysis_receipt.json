@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "original_sources_unchanged": 55,
+  "metric_rows": 232,
+  "success_sensitivity_rows": 64,
+  "independent_qp_probes": 48,
+  "bootstrap": {
+    "kind": "descriptive percentile",
+    "resamples": 10000,
+    "seed": 20261101,
+    "multiplicity_adjustment": false,
+    "success_filter": "both controllers meet original terminal criterion"
+  },
+  "scope": "Existing outputs and QP reconstruction; no new closed-loop campaign in this script",
+  "scope_of_receipt": "Original local analysis of the paper campaign, 1 November 2026; not a new full-campaign simulation."
+}

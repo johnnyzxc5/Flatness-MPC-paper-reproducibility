@@ -14,9 +14,10 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
 import argparse
-parser = argparse.ArgumentParser(description='Regenerate the three paper figures from checked CSV data.')
+parser = argparse.ArgumentParser(description='Regenerate the paper figures and optional TV-window supplement from checked CSV data.')
 parser.add_argument('--data', type=Path, required=True)
 parser.add_argument('--out', type=Path, required=True)
+parser.add_argument('--include-window-tv', action='store_true', help='Also export the supplementary TV-window plot; its values are in paper Table II')
 args = parser.parse_args()
 DATOS_DIR = args.data.resolve()
 FIGURAS_DIR = args.out.resolve()
@@ -168,5 +169,6 @@ def render_fig_3_1col():
 if __name__ == '__main__':
     render_fig_1_1col()
     render_fig_2_compacta_B_1col()
-    render_fig_3_1col()
-    print("Generated all three paper figures.")
+    if args.include_window_tv:
+        render_fig_3_1col()
+    print("Generated the two paper figures" + (" and supplementary TV-window figure." if args.include_window_tv else "."))

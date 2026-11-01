@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "realized_plans_checked": 244,
+  "runs_checked": 232,
+  "random_schedule_runs_checked": 120,
+  "root_method": "Floating-point polynomial critical roots on normalized [0,1]; tolerance 1e-8",
+  "scope": "All realized initial/replanned quintics; not a guarantee for every future candidate or torque constraints between grid points",
+  "scope_of_receipt": "Original local analysis of the paper campaign, 1 November 2026; not a new full-campaign simulation."
+}
