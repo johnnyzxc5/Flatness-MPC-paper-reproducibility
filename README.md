@@ -1,25 +1,60 @@
-# Flatness-MPC paper reproducibility
+# Controlling a robot arm when a motor gets weak
 
-Source and configuration for **Flatness-Based Predictive Control of Robotic Manipulators under Partial Actuator Degradation**, by Johnny Garcia, Nicolas Salguero, Brahim Brahmi and Naveed Iqbal.
+A robot arm is in the middle of a movement and one of its motors loses strength. What should the program that controls it do?
 
-This independent companion repository generates the 232 benchmark simulations, three paper tables, two main figures, and supplementary numerical diagnostics. It contains the model, controller and supervisor implementations, trajectory endpoints, fault/uncertainty schedules and random seeds. **Recorded simulation traces and raw result archives are not distributed.** Small aggregate reference tables and reference figures are included for comparison.
+![The arm moves while its second motor loses half of its strength. A chart shows the torque of that motor staying below its new limit](tutorials/images/weak_motor.gif)
 
-## 1. Generate simulations locally
+*One of the simulations of the study. The second motor loses half of its strength, so the program makes a slower plan that this motor can still follow. The robot arrives half a second later than planned.*
 
-Use MATLAB R2026a with Optimization Toolbox and Robotics System Toolbox. The original Windows x64 MEX kernels are provided; on another platform, use MATLAB Coder and a configured compiler to build them first. Simulink and Parallel Computing Toolbox are not required.
+This repository has the code of the study **Flatness-Based Predictive Control of Robotic Manipulators under Partial Actuator Degradation**, by Johnny Garcia, Nicolas Salguero, Brahim Brahmi and Naveed Iqbal. It compares two controllers for a Kinova Gen3 arm with six joints. Everything here is a simulation.
 
-```matlab
-run_reproduction('build')     % optional on the recorded Windows host; required when rebuilding
-run_reproduction('validate')  % independent dynamics/QP/observer checks
-run_reproduction('smoke')     % 8 full-length trial runs
-run_reproduction('campaign')  % generate/resume all 232 runs
+## Learn how it works
+
+Three short [tutorials](tutorials/README.md) explain the idea with a one-joint arm, and then show how to read the results. They are small Python programs, and you do not need MATLAB.
+
+1. [How much force does a movement need?](tutorials/01-from-the-movement-to-the-force.md)
+2. [What if the motor is weaker than usual?](tutorials/02-looking-ahead-with-a-weak-motor.md)
+3. [Which controller did better, and how sure are we?](tutorials/03-reading-the-results.md)
+
+To run them, [download the repository](https://github.com/johnnyzxc5/Flatness-MPC-paper-reproducibility/archive/refs/heads/main.zip) or clone it, open a terminal in its folder, and type:
+
+```powershell
+python -m pip install -r requirements.txt
+python tutorials/lesson02_looking_ahead_with_a_weak_motor.py
 ```
 
-The wrapper generates the two MATLAB trajectory input files from `config/trajectory_endpoints.json` and stages source under `.runtime/simulation_workspace/`. Each simulation is saved locally with its hash and metadata. Source and reference files remain unchanged. The completed campaign folder is under `.runtime/simulation_workspace/benchmark_evidence/results/campaign_...`; its current path is also recorded in the adjacent `latest_campaign.json`.
+## What the study found
 
-## 2. Generate tables and figures
+Both controllers look 0.3 seconds ahead and choose the best way to push. One of them, called *LTV*, uses a different approximation of the robot for each instant that it looks ahead. The other one, called *flatness*, uses only one and thinks in accelerations. They faced the same 30 random failures on two different movements:
 
-Use Python 3.10 or newer:
+| Flatness compared with LTV | Path A | Path B |
+|---|---|---|
+| Changes in the commands to the motors | 17.6 % less [17.4, 17.8] | 18.2 % less [18.0, 18.4] |
+| Error of the hand while it moves | 21.4 % less [17.2, 25.1] | 31.4 % less [25.2, 37.3] |
+| Error of the joints while they move | not clear: -1.4 % [-6.8, 5.2] | 10.2 % less [7.0, 13.3] |
+
+The numbers in brackets are intervals, and [lesson 3](tutorials/03-reading-the-results.md) explains how to read them. In those 60 cases the flatness controller reached the goal every time, and the LTV one 51 times.
+
+Some things to keep in mind:
+
+* The hand is off by 0.10 to 0.18 mm on average with either controller, so these percentages are differences between very small numbers.
+* Most of the improvement in the commands, 84 % and 88 %, happens while the robot is holding still.
+* Each controller went over the acceleration limit in about one of every five random cases.
+* The controller is told how much strength the motor has left. The study does not detect the failure.
+* There is one robot, two movements, and always the same weak motor. Nothing here has been tested on a real robot, and the simulations are not a proof of stability.
+
+## Repeat the study
+
+You need MATLAB R2026a with Optimization Toolbox and Robotics System Toolbox, and Python 3.10 or newer.
+
+First, in MATLAB, make the simulations:
+
+```matlab
+run_reproduction('smoke')     % 8 simulations, to check that everything works
+run_reproduction('campaign')  % the 232 simulations of the study
+```
+
+Then, in a terminal, calculate the tables and draw the figures:
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -28,38 +63,21 @@ python reproduce.py analyze
 python reproduce.py figures
 ```
 
-`analyze` automatically selects the locally generated campaign, or accepts `--campaign path/to/campaign`. It checks all run hashes and pairing, recalculates control-grid and dense-grid metrics, computes the descriptive bootstrap intervals, and exports the three paper tables and figure inputs. Table II includes the reference-motion and reference-hold TV windows; Table III includes all 32 parameter-sensitivity results and constraint status. `figures` generates the two main paper figures from those calculated inputs. Use `python reproduce.py figures --include-window-tv` to also generate the supplementary TV-window plot. All analysis outputs are written to ignored `results/`.
+The new files go to `.runtime/` and `results/`, and nothing that is already in the repository changes. The recorded simulations of the study are not included, so you have to make them. [The reproduction notes](docs/REPRODUCTION.md) explain every step, including the additional checks and what to do if you do not use Windows.
 
-Numerical and timing results are measured anew. Wall-clock timings depend on the machine and load. Small aggregate CSVs in `reference/` preserve paper values as comparison targets, without requiring identical timing results on another host.
+## Where things are
 
-## 3. Reproduce supplementary diagnostics
+| Path | Contents |
+|---|---|
+| `tutorials/` | The three lessons, their code and their pictures |
+| `simulation/frozen/` | The original controllers and robot model, unchanged |
+| `config/` | The start and the end of each movement, and the settings of the study |
+| `run_reproduction.m`, `reproduce.py` | The two programs that repeat the study |
+| `analysis/` | How the tables and figures are calculated |
+| `reference/`, `figures/reference/` | Small tables and figures of the article, to compare with |
+| `docs/` | [How to reproduce it](docs/REPRODUCTION.md), [which file makes each part of the article](docs/PAPER_MAP.md), [additional checks](docs/DIAGNOSTICS.md), [tested computers](docs/ENVIRONMENT.md), [what we checked](docs/VALIDATION.md) |
+| `provenance/`, `tools/` | [Where each file comes from](provenance/README.md), and a program that checks that none has changed |
 
-After the campaign and analysis have completed, reconstruct the model/QP diagnostics in MATLAB:
+## License and citation
 
-```matlab
-run_reproduction('diagnostics')
-```
-
-Then calculate the success-conditioned bootstrap, independent QP feasibility, fallback intervals, prediction-error summaries, fault schedule, quintic extrema and timer checks:
-
-```powershell
-python reproduce.py diagnostics
-```
-
-The MATLAB step replays 48 QPs and 156 selected Flatness control instants, evaluates 2,340 prediction stages and checks model identities at 2,784 sampled states. It uses the locally generated campaign and the original frozen controllers. These are offline numerical diagnostics; no additional closed-loop campaign or modified controller is required. See [diagnostic definitions and limits](docs/DIAGNOSTICS.md).
-
-```text
-simulation/frozen/    controller/model sources and original Windows MEX kernels
-config/              trajectory endpoints and recorded final configuration
-run_reproduction.m   isolated build/validation/smoke/full-campaign launcher
-analysis/            local MAT processing, statistics, diagnostics, tables and figures
-analysis/matlab/     model and QP reconstruction from the locally generated campaign
-reference/           small paper-level and diagnostic aggregate comparisons
-figures/reference/   two main paper figures and a supplementary TV-window plot
-tools/               source/configuration integrity verification
-provenance/          source identities and validation receipts
-```
-
-The final campaign has 232 runs: `(54 cases + 4 integration-step repetitions) x 2 paths x 2 controllers`. Random uncertainty uses seeds 7001-7030 per path with paired realizations. The controller labels are `Observer` (corrected Flatness plus observer) and `LTVObserver`. The definitive executable design is `simulation/frozen/benchmark_evidence/run_evidence.m`; `config/recorded_protocol.json` records its settings. Legacy-named source folders are retained as dependencies of that frozen implementation, not as additional benchmark campaigns to execute.
-
-See [reproduction details](docs/REPRODUCTION.md), [paper map](docs/PAPER_MAP.md), [diagnostics](docs/DIAGNOSTICS.md), [environment](docs/ENVIRONMENT.md), [validation](docs/VALIDATION.md), [provenance](provenance/README.md), and [rights](RIGHTS.md). Project-authored materials are licensed under the [MIT License](LICENSE); third-party notices are preserved.
+The code is under the [MIT License](LICENSE). The robot files belong to Kinova and keep their own license. [RIGHTS.md](RIGHTS.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) have the details. To cite this work, use [CITATION.cff](CITATION.cff).
