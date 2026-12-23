@@ -124,7 +124,7 @@
   "tools/verify_repository.py": "75ff17a1592ed44f0e3183bb3dcd3fc1c4e5a1dc22bacf4790576ca097395a9b",
   "tutorials/01-from-the-movement-to-the-force.md": "2e23750e127670b8aab9e3e1252c7d83dc7946464403243d0d2fcbb6de4092f5",
   "tutorials/02-looking-ahead-with-a-weak-motor.md": "0ab7e1a318d72a5fa9571751fdcd2072d005425a7c88009a3da9a54eb1b14b5e",
-  "tutorials/03-reading-the-results.md": "874134654091e9fecf844e49caaa79abb57f088ddec000e4d65a2514aec3c156",
+  "tutorials/03-reading-the-results.md": "d441b3ee51d97ed40611e641eb76041c6aee7e4da534803273e5a866b5292e02",
   "tutorials/README.md": "ca45460fd09f7a3283421be953cdd8359604dbf6bee5f1a0f42a7b1d60bdeaa2",
   "tutorials/images/lesson01_blind.png": "49b6da9b229c04bae62e00fbcbdc345ec2c0bb2777185ea07510239a09e9ba3d",
   "tutorials/images/lesson01_plan_and_torque.png": "bb862f2e15785ca336b89f236f66b10d2bb1d02425623536ac518abcdd9db8bf",
@@ -133,7 +133,7 @@
   "tutorials/images/weak_motor.gif": "cab62a332baa816d096bc453ed46d21e9ac9fbc8b0adb77f7d82ac6b17384180",
   "tutorials/lesson01_from_the_movement_to_the_force.py": "5c95e91ee2ed3f09daed6d2e551a65ca6bc6373cc371b9460728bd5c02ae03ec",
   "tutorials/lesson02_looking_ahead_with_a_weak_motor.py": "2d992019bfcd7c0e6ede56ba324ce858d02528bf03627453f0f8d42aae0188d3",
-  "tutorials/lesson03_reading_the_results.py": "8b0d902e408dd3c87ade2fa435c72e380510d8bfcd79037cf1204d54913cd04e",
+  "tutorials/lesson03_reading_the_results.py": "051fb3a5559f49621170a24e32cb0f84314d7928d1e61c2d16080be96dbe8522",
   "tutorials/make_gif.m": "e0fef773244d6693ab737aef62dc039adad6e7c65fc1bbb810429942c147909a",
   "tutorials/make_images.py": "b4a45a57b85d834efc062b2f73daf6126d7df4b56a2e4dc9315e94df03185368",
   "tutorials/one_joint.py": "95c9ef5041d54e28231c05ad17038b4824daecb646c31dba91011e2c3741bba4"

@@ -16,7 +16,7 @@ Imagine that you want to know which of two pairs of running shoes is faster. If 
 The study does that. In each of 30 random cases, the masses and the friction of the arm are a bit different from what the controller believes, the measurements have some noise, and the second motor fails at a different moment. Both controllers face exactly the same case. This is repeated with two different movements, called path A and path B.
 
 ```text
-Change with the flatness controller, compared with the other one (average and interval, %):
+Change with flatness, compared with the other one (average and interval, %):
   changes in the commands  path A:  -17.6   [-17.8, -17.4]   better in 30 of 30
   changes in the commands  path B:  -18.2   [-18.4, -18.0]   better in 30 of 30
   error of the hand        path A:  -21.4   [-25.1, -17.2]   better in 28 of 30
@@ -52,7 +52,7 @@ Both controllers are very precise in simulation. The difference is clear, and it
 There is something similar in the commands. Most of the improvement does not come from the movement itself. It comes from the time when the robot has already arrived and is holding still:
 
 ```text
-Share of the improvement in the commands that comes from the time when the robot is holding still:
+Part of the improvement in the commands that comes from holding still:
   path A: 84 %
   path B: 88 %
 ```
@@ -61,11 +61,13 @@ Share of the improvement in the commands that comes from the time when the robot
 
 ```text
 Goals reached, and simulations that went over the acceleration limit:
-  random failures              flatness 60 of 60 (over the limit: 11)   other 51 of 60 (over the limit: 12)
-  starting away from the plan  flatness  2 of 2 (over the limit:  0)   other  0 of 2 (over the limit:  2)
+  random failures              flatness   60 of 60   11 over
+  random failures              other one  51 of 60   12 over
+  starting away from the plan  flatness     2 of 2    0 over
+  starting away from the plan  other one    0 of 2    2 over
 ```
 
-To count as arrived, every joint has to stay within about one degree of the goal, almost still, during the whole last second. The flatness controller did it in all the random cases and the other one in 51 of 60. The second row has only two simulations per controller, so it is a hint and not much more.
+To count as arrived, every joint has to stay within about one degree of the goal, almost still, during the whole last second. The flatness controller did it in all the random cases and the other one in 51 of 60. The last two rows come from only two simulations per controller, so they are a hint and not much more.
 
 The acceleration limit is a weak point of both. Each of them went over it in about one of every five random cases.
 

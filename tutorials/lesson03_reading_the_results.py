@@ -21,7 +21,7 @@ MEASURES = {
     "rmse_actual_motion_rad": "error of the joints",
     "full_tick_p95_ms": "computing time",
 }
-print("Change with the flatness controller, compared with the other one (average and interval, %):")
+print("Change with flatness, compared with the other one (average and interval, %):")
 for measure, name in MEASURES.items():
     for path, label in PATHS.items():
         row = pairs[(pairs.metric == measure) & (pairs.profile == path)].iloc[0]
@@ -36,7 +36,7 @@ for path, label in PATHS.items():
 
 # Step 3. When does the difference appear?
 windows = pd.read_csv(tables / "aporte_absoluto_TV.csv")
-print("\nShare of the improvement in the commands that comes from the time when the robot is holding still:")
+print("\nPart of the improvement in the commands that comes from holding still:")
 for path, label in PATHS.items():
     row = windows[(windows.window == "hold") & (windows.profile == path)].iloc[0]
     print(f"  {label}: {row.share_of_total_absolute_saving_percent:.0f} %")
@@ -45,9 +45,10 @@ for path, label in PATHS.items():
 print("\nGoals reached, and simulations that went over the acceleration limit:")
 blocks = pd.read_csv(tables / "cumplimiento_por_bloque.csv").set_index(["block", "controller"])
 for block, name in (("random", "random failures"), ("initial", "starting away from the plan")):
-    a, b = blocks.loc[(block, "Observer")], blocks.loc[(block, "LTVObserver")]
-    print(f"  {name:28s} flatness {a.goals:2d} of {a.runs} (over the limit: {a.ddq_violations:2d})"
-          f"   other {b.goals:2d} of {b.runs} (over the limit: {b.ddq_violations:2d})")
+    for controller, key in (("flatness", "Observer"), ("other one", "LTVObserver")):
+        row = blocks.loc[(block, key)]
+        goals = f"{row.goals} of {row.runs}"
+        print(f"  {name:28s} {controller:10s} {goals:>8s}   {row.ddq_violations:2d} over")
 
 # Picture
 plt.rcParams.update({"font.size": 11, "axes.spines.top": False, "axes.spines.right": False,
